@@ -7,6 +7,14 @@
 # --- языки, проверенные на реальных данных ---
 VERIFIED = {"ru", "en"}
 
+# it: words that are also nouns ("il riavvio", "l'avvio", "un controllo") count as verbs only when no
+# article or articulated preposition stands right before them
+_IT_NOT_AFTER_ARTICLE = "".join(
+    [f"(?<!{a} )" for a in ("il", "lo", "un", "uno", "al", "allo", "del", "dello", "dal", "dallo",
+                            "nel", "nello", "sul", "sullo", "col", "ogni", "nessun", "questo", "quel")]
+    + [f"(?<!{a}{q})" for a in ("l", "un", "all", "dell", "dall", "nell", "sull") for q in ("'", "\u2019")]
+)
+
 LANGUAGES: dict[str, dict] = {
     # ---------------------------------------------------------------- ru
     "ru": {
@@ -122,6 +130,11 @@ LANGUAGES: dict[str, dict] = {
             r"sto \w+[ae]ndo",
             # "fisso" is also an adjective ("prezzo fisso"): only the verb before an article
             r"fisso (?:il|lo|la|i|gli|le|un|una)",
+            # restarting and closing processes ("Prima chiudo il processo precedente.")
+            "chiudo", "riapro", "ricarico", "termino", "interrompo", "elimino", "copio", "pulisco",
+            "catturo", "ripeto", "rifaccio", "riprovo", "ricompilo", "rieseguo",
+            *[_IT_NOT_AFTER_ARTICLE + w for w in ("riavvio", "avvio", "rilancio", "controllo",
+                                                   "cancello", "scarico")],
             # 1st person plural and future
             "aggiungiamo", "modifichiamo", "correggiamo", "procediamo", "verifichiamo",
             "controlliamo", "sistemiamo", "proviamo", "vediamo",

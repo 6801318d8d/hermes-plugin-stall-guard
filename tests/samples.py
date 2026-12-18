@@ -53,6 +53,9 @@ IT_STALL = [
     "Ora verifico che tutto compili:",
     "L'errore è che `x-icon` non è un'icona valida. Correggiamo: per \"None\" non metto icona (usa `icons.get(value)` che restituisce `None`).",
     "`skip` è definito solo nel ramo `else`. Devo inizializzarlo prima.",
+    "Ora riavvio l'app per verificare l'icona `ban` sul pulsante None. Prima chiudo il processo precedente.",
+    "Processo chiuso. Riavvio l'app.",
+    "Controllo che il file sia stato scritto.",
 ]
 
 # it: genuine short answers (the first two from the same session), plus offers and adjectives that
@@ -64,6 +67,9 @@ IT_ANSWER = [
     "Ho aggiunto il campo e modificato `find_items`: tutti i test passano.",
     "Il canone mensile è fisso.",
     "Procedo?",
+    "Dopo il riavvio l'icona `ban` compare sul pulsante None.",
+    "Il controllo è passato: nessun errore all'avvio.",
+    "Ho chiuso il processo; l'avvio ora è pulito.",
 ]
 
 OTHER = {
