@@ -64,7 +64,11 @@ hermes config set plugins.entries.stall-guard.allow_gateway_injection true
 ```bash
 hermes plugins install npetroff24/hermes-plugin-stall-guard
 hermes plugins enable stall-guard
+# сессии gateway/desktop: разрешить второй шов (см. «Как дожимает»)
+hermes config set plugins.entries.stall-guard.allow_gateway_injection true
 ```
+
+Без последней строки Hermes на сессиях gateway/desktop отклоняет дополнительный ход «продолжай», и дожимаются только обрывы в ходах, где агент правил файлы. Плагин тогда пишет один `WARNING` с этой командой. Классическому CLI разрешение не нужно.
 
 Проверить, что сработало: в `~/.hermes/logs/agent.log` появляется `stall-guard: ... анонс без tool_call ... — дожимаю`.
 
