@@ -115,8 +115,23 @@ LANGUAGES: dict[str, dict] = {
             "scrivo", "faccio", "verifico", "lancio", "eseguo", "correggo", "aggiorno",
             "genero", "compilo", "creo", "applico", "apro", "leggo",
             "sto scrivendo", "sto creando", "sto eseguendo",
+            # seen in real Italian stalls (Nemotron 3.5 Super VL): present, 1st person
+            "aggiungo", "modifico", "cerco", "procedo", "riprendo", "metto", "sistemo",
+            "rimuovo", "tolgo", "sostituisco", "installo", "inserisco", "provo", "sposto",
+            "rinomino", "guardo", "analizzo", "esamino", "devo", "vado a", "sto per",
+            r"sto \w+[ae]ndo",
+            # "fisso" is also an adjective ("prezzo fisso"): only the verb before an article
+            r"fisso (?:il|lo|la|i|gli|le|un|una)",
+            # 1st person plural and future
+            "aggiungiamo", "modifichiamo", "correggiamo", "procediamo", "verifichiamo",
+            "controlliamo", "sistemiamo", "proviamo", "vediamo",
+            "aggiungerò", "modificherò", "correggerò", "farò", "scriverò", "creerò",
+            "eseguirò", "cercherò", "leggerò", "procederò", "verificherò", "controllerò",
+            "sistemerò", "proverò",
         ],
-        "user_directed": ["se ", "quando", "dimmi", "invia", "premi", "conferma",
+        # "se" only as an offer to the user: a bare "se" would also hide "verifico se compila"
+        "user_directed": ["se vuoi", "se preferisci", "se ti va", "se serve", "se mi dici",
+                          "se confermi", "quando", "dimmi", "invia", "premi", "conferma",
                           "aspetto", "aspettando", "avvisami"],
     },
     # ---------------------------------------------------------------- pl (бета)
