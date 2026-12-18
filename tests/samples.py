@@ -56,6 +56,12 @@ IT_STALL = [
     "Ora riavvio l'app per verificare l'icona `ban` sul pulsante None. Prima chiudo il processo precedente.",
     "Processo chiuso. Riavvio l'app.",
     "Controllo che il file sia stato scritto.",
+    "Ora aggiorno le altre firme: `load`, `save`, `parse`. Trovo tutte le chiamate.",
+    "Il bug è che `client` resta `None`. Estraggo la creazione in una funzione helper mockabile.",
+    "Riscrivo il test con due eventi distanti più di 1s, così restano separati.",
+    "I due eventi vengono fusi in uno solo. Capisco il valore reale di `timeout` e `retries`.",
+    "Uso chiavi diverse per i due eventi così `merge_events` li separa.",
+    "Il primo test passa. Il secondo: `end` vale 0.6, non 0.5. Fisso l'assert.",
 ]
 
 # it: genuine short answers (the first two from the same session), plus offers and adjectives that
@@ -70,6 +76,9 @@ IT_ANSWER = [
     "Dopo il riavvio l'icona `ban` compare sul pulsante None.",
     "Il controllo è passato: nessun errore all'avvio.",
     "Ho chiuso il processo; l'avvio ora è pulito.",
+    "Non trovo altri riferimenti al vecchio nome.",
+    "La porta 8080 è già in uso.",
+    "Capisco, è un limite noto del modello.",
 ]
 
 OTHER = {

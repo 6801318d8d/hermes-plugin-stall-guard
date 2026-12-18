@@ -14,6 +14,9 @@ _IT_NOT_AFTER_ARTICLE = "".join(
                             "nel", "nello", "sul", "sullo", "col", "ogni", "nessun", "questo", "quel")]
     + [f"(?<!{a}{q})" for a in ("l", "un", "all", "dell", "dall", "nell", "sull") for q in ("'", "\u2019")]
 )
+# it: verbs that are also common elsewhere ("in uso", "non lo trovo", "Capisco, è un limite") count
+# only at the start of the last sentence, optionally after a time adverb
+_IT_AT_START = r"^(?:ora |adesso |poi |quindi |prima |intanto )?"
 
 LANGUAGES: dict[str, dict] = {
     # ---------------------------------------------------------------- ru
@@ -129,7 +132,9 @@ LANGUAGES: dict[str, dict] = {
             "rinomino", "guardo", "analizzo", "esamino", "devo", "vado a", "sto per",
             r"sto \w+[ae]ndo",
             # "fisso" is also an adjective ("prezzo fisso"): only the verb before an article
-            r"fisso (?:il|lo|la|i|gli|le|un|una)",
+            r"fisso (?:il|lo|la|i|gli|le|un|una)", r"fisso(?= (?:l|un)['\u2019])",
+            "estraggo", "riscrivo",
+            _IT_AT_START + "trovo", _IT_AT_START + "uso", _IT_AT_START + r"capisco(?= \w)",
             # restarting and closing processes ("Prima chiudo il processo precedente.")
             "chiudo", "riapro", "ricarico", "termino", "interrompo", "elimino", "copio", "pulisco",
             "catturo", "ripeto", "rifaccio", "riprovo", "ricompilo", "rieseguo",
